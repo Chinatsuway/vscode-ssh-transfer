@@ -1,0 +1,65 @@
+{
+  "name": "ssh-transfer",
+  "displayName": "SSH Transfer",
+  "description": "零配置 SSH 文件传输 — 右键发送文件到远程服务器，支持远程路径浏览、rsync/scp 自动切换、传输历史",
+  "version": "0.1.0",
+  "publisher": "chinatsu",
+  "author": {
+    "name": "Chinatsu & GitHub Copilot"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinatsuway/vscode-ssh-transfer"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:ssh-transfer.sendToServer",
+    "onCommand:ssh-transfer.sendToServerFromEditor",
+    "onCommand:ssh-transfer.transferHistory"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ssh-transfer.sendToServer",
+        "title": "发送到远程服务器..."
+      },
+      {
+        "command": "ssh-transfer.sendToServerFromEditor",
+        "title": "发送当前文件到远程服务器..."
+      },
+      {
+        "command": "ssh-transfer.transferHistory",
+        "title": "SSH Transfer: 传输历史"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ssh-transfer.sendToServer",
+          "group": "7_modification"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "ssh-transfer.sendToServerFromEditor",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
